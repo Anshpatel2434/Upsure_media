@@ -31,10 +31,10 @@ export function ServiceCard({
       )}
     >
       {img && (
-        // A slim banner, not a picture with a caption: at 4/3 these cards ran
-        // to about 1,100px each, so ten services were a very long scroll for
-        // what is really a list of what we do.
-        <div className="relative aspect-[21/9] overflow-hidden bg-paper-2">
+        // 16:9 keeps the cards short without cropping the supplied 4:3 artwork
+        // down to a strip. At the original 4/3 these ran to about 1,100px each,
+        // which made ten services a very long scroll.
+        <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
           <Image
             src={img.src}
             alt={img.alt}

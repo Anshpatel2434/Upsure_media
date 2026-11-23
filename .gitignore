@@ -50,3 +50,8 @@ next-env.d.ts
 
 # vercel
 .vercel
+
+# Supplied artwork, imported into public/images/demo by
+# scripts/art/import-photos.mjs. Multi-megabyte source files; only the derived
+# WebP belongs in the repo.
+/New Images/

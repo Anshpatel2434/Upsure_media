@@ -28,7 +28,7 @@ const images = (block: Hero) =>
 function Chip({
   media,
   order,
-  aspect = "aspect-video",
+  aspect = "aspect-[3/2]",
   className,
   priority = false,
 }: {
@@ -254,7 +254,7 @@ function HomeHero({ block }: { block: Hero }) {
                       <Chip
                         media={imgs[2]}
                         order={3}
-                        aspect="aspect-[10/7]"
+                        aspect="aspect-[3/2]"
                         className="block w-[30vw] md:w-[14vw]"
                       />
                       {/* Phones: the second pill overlaps this chip's corner. */}
