@@ -26,7 +26,7 @@ const manifestPath = path.join(root, "src/content/media-manifest.json");
 const SRC = path.join(root, "New Images");
 
 /** Widest the image is ever rendered, doubled for high-density screens. */
-const WIDTH = { hero: 640, service: 1280, insight: 1344 };
+const WIDTH = { hero: 640, pageHero: 960, service: 1280, insight: 1344 };
 
 /**
  * media key -> [source file, size bucket].
@@ -82,6 +82,10 @@ const MAP = {
     "Service Card/magnific_thin-dotted-lines-and-small-handdrawn-nodes_3zkoi9OREY.png",
     "service",
   ],
+
+  // Page heroes. Generated to match the supplied style rather than supplied;
+  // see docs/art-style.md for the prompt and the palette it was matched to.
+  "services-hero": ["Generated/services-hero-ten-services-one-team.png", "pageHero"],
 
   // Insight covers, matched to the four posts the home carousel shows.
   "post-1": [

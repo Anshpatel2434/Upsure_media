@@ -53,7 +53,7 @@ export const media: Record<string, string> = {
   "post-6": "Strategy board and a notebook sketch of why, how and what before design",
   "post-7": "Content calendar on the wall with a camera and a phone reel",
   "services-hero":
-    "Studio desk with packaging, swatches, a dashboard, a reel and a microphone: Upsure Media's services",
+    "Ten service symbols — swatches, a speech bubble, a chart, a price tag, a lightbulb — circled together in one marker stroke beside a member of the team",
   "approach-illo": "Discovery board on customers, competitors and channels with a magnifying glass",
   "one-team": "One 90-day plan across brand, content, media, PR and AI, with four team mugs",
   "faq-chat": "Phone with questions and answers about working with Upsure Media",
