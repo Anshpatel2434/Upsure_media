@@ -21,59 +21,47 @@ export type Ctx = {
 };
 
 /* ----------------------------------------------------------------------------
-   Images: key → alt text. Generated studio artwork (scripts/art) in
-   public/images/demo/<key>-<hash>.webp; see media-manifest.json
+   Images: key → alt text. Paper-collage artwork in
+   public/images/demo/<key>-<hash>.webp; see media-manifest.json, and
+   docs/art-style.md for the style every one of them has to match.
+
+   Alt text describes what is actually in the picture, so it has to be rewritten
+   whenever a key is pointed at a new image. It was all silently wrong once
+   already, when the artwork was replaced and these lines were not.
    ---------------------------------------------------------------------------- */
 export const media: Record<string, string> = {
-  "hero-1": "Phone filming a product reel in front of a ring light",
-  "hero-2": "Shipping box, product jar and a quick commerce app showing 10-minute delivery",
-  "hero-3": "Desktop monitor with a growth dashboard and a rising chart",
+  "hero-1": "A member of the team with her arms folded, beside a rising red marker arrow",
+  "hero-2": "A member of the team circled in marker, with a hand-drawn red heart",
+  "hero-3": "Someone thinking at a laptop, with arrows drawn to a red mug on the desk",
   "svc-brand-consulting":
-    "Strategy board with sticky notes for where to play and how to win, beside a notebook",
-  "svc-branding": "Brand packaging, colour swatches and business cards on a studio desk",
-  "svc-personal-branding":
-    "Laptop showing a founder's post, with a camera on a tripod for video content",
-  "svc-pr": "Newspapers, a magazine cover and a podcast microphone for PR and media",
-  "svc-social": "Phone filming a product reel in front of a ring light, for social media",
-  "svc-influencer": "Creator phone with a collab reel next to an unboxed product gift box",
-  "svc-performance": "Ads dashboard on a monitor with a cost-per-lead chart card",
-  "svc-ecommerce":
-    "Shipping boxes, D2C products and a quick commerce app for e-commerce and quick commerce",
-  "svc-seo": "Laptop with search results and an AI overview, beside a magnifying glass",
-  "svc-ai": "Laptop with an AI chat assistant and an automation flow from order to reply",
-  "work-1": "Eyeglasses on a desk with an eyewear campaign reel and poster",
-  "work-2": "Toy car with a car campaign poster and social post",
-  "work-3": "Phone, earbuds and smartwatch with campaign creative on a monitor",
-  "work-4": "Running shoe, football and a sports store listing on a phone",
-  before: "Website before the redesign: a cluttered grey layout on a desktop monitor",
-  after: "Website after the redesign: a clear headline and products on a desktop monitor",
-  "post-qc": "Quick commerce delivery bag, D2C products and a 10-minute delivery app",
-  "post-geo": "Phone with an AI answer recommending a brand, with its sources",
-  "post-1": "Laptop with an AI assistant drafting a growth plan",
-  "post-6": "Strategy board and a notebook sketch of why, how and what before design",
-  "post-7": "Content calendar on the wall with a camera and a phone reel",
+    "Someone shading their eyes to scan the horizon, with a dotted route drawn to a marked destination",
+  "svc-branding":
+    "A flower with printer's crop marks at the corners and a red colour swatch taped beside it",
+  "svc-personal-branding": "Someone circled in marker, above a blank red name card",
+  "svc-pr": "Someone calling out, with an empty speech bubble and red sound lines",
+  "svc-social": "Someone inside a drawn phone frame, with two speech bubbles and a red heart",
+  "svc-influencer": "A creator lit by a drawn ring light, with marker stars around her",
+  "svc-performance": "Someone beside a red marker line graph climbing to an arrow",
+  "svc-ecommerce": "A camera with a red price tag, an arrow drawn across to a shopping trolley",
+  "svc-seo": "A magnifying glass held over someone at a laptop, with an arrow rising out of it",
+  "svc-ai": "Someone looking up at a lit bulb joined to them by a dotted network of nodes",
+  "post-qc": "A runner at full tilt beside a red stopwatch",
+  "post-geo":
+    "A large speech bubble marked with a red spark, pointing back to the person reading it",
+  "post-1": "Someone thinking, beside drawn gears and a rising red arrow",
+  "post-6": "Someone laughing inside a large hand-drawn red heart",
+  "post-7": "Someone working at a desk, with red marker arrows drawing the eye in to the work",
   "services-hero":
     "Ten service symbols — swatches, a speech bubble, a chart, a price tag, a lightbulb — circled together in one marker stroke beside a member of the team",
-  "approach-illo": "Discovery board on customers, competitors and channels with a magnifying glass",
-  "one-team": "One 90-day plan across brand, content, media, PR and AI, with four team mugs",
-  "faq-chat": "Phone with questions and answers about working with Upsure Media",
-  "work-hero":
-    "Studio wall of finished work: a campaign reel, a store page and a results dashboard, above a bench with a case study on a phone",
-  "ind-d2c": "D2C product range on display with a shipping box and an online store on a phone",
-  "ind-b2b": "Laptop with a B2B company post, a printed brochure and machined gears",
-  "about-1": "Workshop board on audience, offer, channels and next steps",
-  "about-2": "Product photo shoot set with softbox lights and a camera",
-  "about-3": "Creative review of designs on a monitor and printed proofs on the wall",
-  "team-table": "Content calendar planning on the wall above a notebook and phone",
-  "team-couch": "Studio lounge with a sofa, artwork and a laptop report",
-  "team-review": "Video editing desk with a timeline on the monitor and headphones",
-  "team-present": "Report presentation on a wall screen above a studio sofa",
-  "culture-hero": "Studio corner with Stay curious and Be useful posters, bookshelves and a sofa",
-  "og-default": "Upsure Media – D2C & B2B Brand and Growth Agency in Ahmedabad",
-  "person-1": "Vrinda, Strategy at Upsure Media",
-  "person-2": "Aarav, Creative at Upsure Media",
-  "person-3": "Kabir, Performance at Upsure Media",
-  "person-4": "Riddhi, Social at Upsure Media",
+  "faq-chat":
+    "Someone reading answers on a phone, beside a drawn speech bubble and a large red question mark",
+  "ind-d2c":
+    "A shelf of own-label products, with a red marker arrow sweeping across to a shopping trolley",
+  "ind-b2b":
+    "A B2B buyer photographed in black and white, beside a red marker tick and a rising line",
+  "about-1": "Two of the team, photographed in black and white and circled in red marker",
+  "culture-hero":
+    "Two people turned towards each other, with a red marker arrow curving between them",
 };
 
 /* ----------------------------------------------------------------------------
@@ -1624,7 +1612,6 @@ export const pages = (ctx: Ctx) => [
             link: { label: "How we grow B2B companies", href: "/industries/b2b", newTab: false },
           },
         ],
-        images: ["ind-d2c", "ind-b2b"].map((k) => ({ image: ctx.media[k] })),
         tone: "paper",
       },
       { blockType: "logoTicker", heading: "Trusted by India's leading brands", tone: "white" },
@@ -1911,7 +1898,6 @@ export const pages = (ctx: Ctx) => [
           { text: "Full-service", tone: "sun" },
           { text: "Trusted by India's brands", tone: "teal" },
         ],
-        images: [{ image: ctx.media["work-hero"] }],
         showContact: true,
       },
     ],
@@ -1956,7 +1942,6 @@ export const pages = (ctx: Ctx) => [
             link: { label: "How we grow D2C brands", href: "/industries/d2c", newTab: false },
           },
         ],
-        images: ["team-table", "team-couch", "team-review"].map((k) => ({ image: ctx.media[k] })),
         tone: "paper",
       },
       {
@@ -2036,7 +2021,6 @@ export const pages = (ctx: Ctx) => [
                 link: { label: "Explore services", href: "/services", newTab: false },
               },
         ],
-        images: ["team-present", "about-2", "about-3"].map((k) => ({ image: ctx.media[k] })),
         tone: "paper",
       },
     ],

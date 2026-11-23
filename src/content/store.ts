@@ -166,7 +166,9 @@ const flagship = posts.find((p) => p.slug === "ai-in-the-growth-engine-2026");
 if (flagship) flagship.related = posts.filter((p) => p !== flagship).slice(0, 3);
 
 /* Globals and pages ------------------------------------------------------------------ */
-const settings = { ...data.siteSettings, defaultImage: media["og-default"] } as SiteSetting;
+// No defaultImage: nothing reads it, and the share cards are drawn by
+// app/og rather than taken from the media library.
+const settings = { ...data.siteSettings } as SiteSetting;
 const header = data.header as Header;
 const footer = data.footer as Footer;
 const ctaBand = data.ctaBand as CtaBand;

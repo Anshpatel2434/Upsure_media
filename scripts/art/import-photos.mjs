@@ -5,9 +5,10 @@
  *   node scripts/art/import-photos.mjs            import everything in MAP
  *   node scripts/art/import-photos.mjs hero-1     only these keys
  *
- * generate.mjs renders the illustrated scenes from SVG; this takes files that
- * already exist. Same output convention, so the two can coexist: a key here
- * overwrites whatever generate.mjs wrote for it.
+ * This is the only artwork pipeline. An earlier one rendered illustrated
+ * isometric scenes from SVG; it was deleted once every image on the site was a
+ * paper collage, because re-running it would have put the old style back.
+ * Recover it from git history if that style is ever wanted again.
  *
  * Source files are multi-megabyte PNGs. Nothing of that size should reach the
  * site, so each one is resized to roughly twice its largest rendered width and
@@ -86,6 +87,10 @@ const MAP = {
   // Page heroes. Generated to match the supplied style rather than supplied;
   // see docs/art-style.md for the prompt and the palette it was matched to.
   "services-hero": ["Generated/services-hero-ten-services-one-team.png", "pageHero"],
+  "about-1": ["Generated/about-hero-two-of-the-team.png", "pageHero"],
+  "culture-hero": ["Generated/culture-hero-two-people-connected.png", "pageHero"],
+  "ind-d2c": ["Generated/industry-d2c-products-to-cart.png", "pageHero"],
+  "ind-b2b": ["Generated/industry-b2b-tick-and-rising-line.png", "pageHero"],
 
   // Insight covers, matched to the four posts the home carousel shows.
   "post-1": [
@@ -104,6 +109,8 @@ const MAP = {
     "Insight Thumbnail/magnific__image-size-1600-x-900-px-169-landscape-use-the-att__76282.png",
     "insight",
   ],
+  "faq-chat": ["Generated/post-chatbots-question-mark.png", "insight"],
+  "post-7": ["Generated/post-inside-upsure-desk.png", "insight"],
 };
 
 async function importOne(key, [file, bucket]) {
