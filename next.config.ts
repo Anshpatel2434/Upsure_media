@@ -44,6 +44,9 @@ const nextConfig: NextConfig = {
       ["/work/service/design", workOrService("branding")],
       ["/work/service/growth", workOrService("performance-marketing")],
       ["/work/service/ai-automation", workOrService("ai-solutions")],
+      // Per-category blog pages are gone: each held one post, which is a thin
+      // page for Google and a dead end for a reader. Everything lives at /blog.
+      ["/blog/category/:slug", "/blog"],
     ].map(([source, destination]) => ({
       source: source!,
       destination: destination!,

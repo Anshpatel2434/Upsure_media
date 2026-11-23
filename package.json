@@ -17,7 +17,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "lighthouse": "lhci autorun --config=lighthouserc.json"
+    "lighthouse": "lhci autorun --config=lighthouserc.json",
+    "check:posts": "node scripts/check-posts.mjs"
   },
   "dependencies": {
     "next": "16.4.5",

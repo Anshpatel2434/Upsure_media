@@ -20,6 +20,11 @@ const eslintConfig = defineConfig([
       "react/self-closing-comp": "error",
     },
   },
+  {
+    // Build and content scripts are command-line tools: printing is their job.
+    files: ["scripts/**/*.mjs"],
+    rules: { "no-console": "off" },
+  },
   globalIgnores([
     ".next/**",
     "out/**",

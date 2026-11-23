@@ -172,7 +172,6 @@ export async function getAllRoutes() {
     ...store.services.map((s) => ({ path: `/services/${s.slug}`, updatedAt: stamp })),
     ...work,
     ...store.posts.map((p) => ({ path: `/blog/${p.slug}`, updatedAt: p.publishedAt ?? stamp })),
-    ...store.categories.map((c) => ({ path: `/blog/category/${c.slug}`, updatedAt: stamp })),
   ] satisfies { path: string; updatedAt: string; index?: boolean }[];
 }
 

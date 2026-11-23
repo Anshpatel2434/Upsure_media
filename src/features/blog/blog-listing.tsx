@@ -4,53 +4,25 @@ import { PostCard } from "@/components/cards/post-card";
 import { Container } from "@/components/ui/container";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
-import { getCategories, getPosts } from "@/lib/queries";
-import { cn } from "@/lib/cn";
+import { getPosts } from "@/lib/queries";
 
 const PAGE_SIZE = 9;
 
 /**
- * Blog index. Page 1 features the latest post full-width. Pagination and
- * category filters are plain links (/blog/page/2, /blog/category/ai) so every
- * listing page is static.
+ * Blog index. Page 1 features the latest post full-width; pagination links are
+ * plain links (/blog/page/2) so every listing page is static.
+ *
+ * There are no per-category pages: with a handful of posts each one held one
+ * article, which is a thin page for Google and a dead end for a reader.
  */
 export async function BlogListing({ page = 1, category }: { page?: number; category?: string }) {
-  const [categories, result] = await Promise.all([
-    getCategories(),
-    getPosts({ limit: PAGE_SIZE, page, category }),
-  ]);
-  const active = categories.find((c) => c.slug === category);
+  const result = await getPosts({ limit: PAGE_SIZE, page, category });
   const [first, ...rest] = result.docs;
   const showFeatured = page === 1 && !category && first;
 
   return (
     <Section tone="white" padding="tight">
       <Container className="flex flex-col gap-10">
-        <nav aria-label="Filter by category">
-          <ul className="flex flex-wrap gap-2">
-            <li>
-              <Link
-                href="/blog"
-                className={pill(!active)}
-                aria-current={!active ? "page" : undefined}
-              >
-                All
-              </Link>
-            </li>
-            {categories.map((c) => (
-              <li key={c.id}>
-                <Link
-                  href={`/blog/category/${c.slug}`}
-                  className={pill(active?.id === c.id)}
-                  aria-current={active?.id === c.id ? "page" : undefined}
-                >
-                  {c.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
         {result.docs.length === 0 && <p className="text-lead text-muted">Nothing here yet.</p>}
 
         {showFeatured && <PostCard post={first} featured priority />}
@@ -70,7 +42,7 @@ export async function BlogListing({ page = 1, category }: { page?: number; categ
           >
             {result.hasPrevPage ? (
               <Link
-                href={pageHref(page - 1, category)}
+                href={pageHref(page - 1)}
                 className="inline-flex items-center gap-2 font-medium hover:text-teal"
               >
                 <ChevronLeftIcon /> Newer
@@ -83,7 +55,7 @@ export async function BlogListing({ page = 1, category }: { page?: number; categ
             </span>
             {result.hasNextPage ? (
               <Link
-                href={pageHref(page + 1, category)}
+                href={pageHref(page + 1)}
                 className="inline-flex items-center gap-2 font-medium hover:text-teal"
               >
                 Older <ChevronRightIcon />
@@ -98,17 +70,4 @@ export async function BlogListing({ page = 1, category }: { page?: number; categ
   );
 }
 
-const pageHref = (n: number, category?: string) =>
-  category
-    ? `/blog/category/${category}${n > 1 ? `?page=${n}` : ""}`
-    : n > 1
-      ? `/blog/page/${n}`
-      : "/blog";
-
-const pill = (active: boolean) =>
-  cn(
-    "inline-flex h-10 items-center rounded-pill border px-4 text-body font-medium transition-colors",
-    active
-      ? "border-ink bg-ink text-paper"
-      : "border-line-strong text-ink hover:border-teal hover:text-teal",
-  );
+const pageHref = (n: number) => (n > 1 ? `/blog/page/${n}` : "/blog");

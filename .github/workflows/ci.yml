@@ -18,6 +18,8 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -34,6 +36,19 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+      # Only the posts this PR touches, so older writing does not block a merge.
+      # Run `npm run check:posts` with no arguments to check them all.
+      - name: Changed blog posts
+        if: github.event_name == 'pull_request'
+        run: |
+          FILES=$(git diff --name-only --diff-filter=d "origin/${{ github.base_ref }}...HEAD" -- 'content/blog/*.md')
+          if [ -n "$FILES" ]; then
+            echo "Checking:"; echo "$FILES"
+            npm run check:posts -- $FILES
+          else
+            echo "No blog posts changed."
+          fi
 
       - name: Build
         run: npm run build

@@ -7,6 +7,7 @@
  */
 
 import * as data from "./data";
+import { readPosts } from "./posts";
 import logoManifest from "./logo-manifest.json";
 import manifest from "./media-manifest.json";
 import type {
@@ -148,8 +149,9 @@ const caseStudies: CaseStudy[] = data.caseStudies.map(
 );
 
 /* Posts --------------------------------------------------------------------------- */
-const posts: Post[] = data.posts.map(
-  ({ category, cover, tags, ...rest }) =>
+// Read from content/blog/*.md rather than from data.ts, so a post is a file.
+const posts: Post[] = readPosts().map(
+  ({ category, cover, tags, file: _file, verified: _verified, type: _type, ...rest }) =>
     ({
       id: nextId(),
       ...rest,

@@ -63,11 +63,7 @@ export async function PostView({ post }: { post: Post }) {
             </Link>
           </Eyebrow>
           <div className="flex flex-wrap gap-2">
-            {category && (
-              <Link href={`/blog/category/${category.slug}`}>
-                <Tag tone="teal">{category.title}</Tag>
-              </Link>
-            )}
+            {category && <Tag tone="teal">{category.title}</Tag>}
             {(post.tags ?? [])
               .filter((t) => t.tag.toLowerCase() !== category?.title.toLowerCase())
               .map((t) => (

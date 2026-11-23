@@ -12,7 +12,6 @@ import { WorkListing } from "@/features/work/work-listing";
 import {
   getCaseStudies,
   getCaseStudy,
-  getCategory,
   getGlobals,
   getPage,
   getPost,
@@ -124,25 +123,6 @@ export async function resolveRoute(segments: string[]): Promise<RouteResult> {
         <BlogListing page={pageNumber} />
       </>
     ));
-  }
-  if (head === "blog" && second === "category" && third) {
-    const category = await getCategory(third);
-    if (!category) return null;
-    const topic = stripHighlights(category.title);
-    return withPage(
-      "blog",
-      path,
-      (page) => (
-        <>
-          <RenderBlocks blocks={page.layout} />
-          <BlogListing category={third} />
-        </>
-      ),
-      {
-        title: `${topic} insights`,
-        description: `${topic} insights from the Upsure Media team, for D2C and B2B brands in India.`,
-      },
-    );
   }
   if (head === "blog" && second && !third) {
     const post = await getPost(second);
