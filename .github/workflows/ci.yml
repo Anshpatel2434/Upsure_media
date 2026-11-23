@@ -50,5 +50,20 @@ jobs:
             echo "No blog posts changed."
           fi
 
+      # Editorial review of the same posts. Needs ANTHROPIC_API_KEY in the
+      # repository secrets; without it the step reports that and passes, so a
+      # fork's pull request is not blocked by a missing credential.
+      - name: Review changed posts
+        if: github.event_name == 'pull_request'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          FILES=$(git diff --name-only --diff-filter=d "origin/${{ github.base_ref }}...HEAD" -- 'content/blog/*.md')
+          if [ -n "$FILES" ]; then
+            npm run review:post -- $FILES
+          else
+            echo "No blog posts changed."
+          fi
+
       - name: Build
         run: npm run build

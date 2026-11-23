@@ -18,7 +18,8 @@
     "format:check": "prettier --check .",
     "prepare": "husky",
     "lighthouse": "lhci autorun --config=lighthouserc.json",
-    "check:posts": "node scripts/check-posts.mjs"
+    "check:posts": "node scripts/check-posts.mjs",
+    "review:post": "node scripts/review-post.mjs"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -28,6 +29,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@lhci/cli": "^0.15.1",
