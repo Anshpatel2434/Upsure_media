@@ -7,13 +7,14 @@
 #
 # status:
 #   ready      — has a coverKey, the agent may write it
-#   needs-art  — written brief, no cover generated yet. The agent SKIPS these.
-#                Generate the art (see docs/blog-pipeline.md), add coverKey and
-#                coverAlt, then change this to `ready`.
+#   needs-art  — written brief, no cover yet. The agent generates one itself
+#                (it has the Magnific connector) and records coverKey and
+#                coverAlt here. Generate art ahead of time if you would rather
+#                choose it yourself, then set this to `ready`.
 #   done       — published
 #
-# If no brief is `ready` the agent stops and opens nothing. That is correct
-# behaviour, not a failure: it means the art bank needs topping up.
+# If every brief is `done` the agent stops and opens nothing. That is correct
+# behaviour, not a failure: it means the queue needs topping up.
 #
 # Add, reorder or delete freely. Order here is publishing order.
 #

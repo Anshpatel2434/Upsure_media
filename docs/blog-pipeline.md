@@ -7,8 +7,9 @@ allowed to do on its own.
 content/blog/queue.yml          the briefs, in publishing order
         │
         ▼
-scheduled cloud routine          weekly: takes the first `ready` brief
+scheduled cloud routine          weekly: takes the next unpublished brief
         │
+        ├── generates the cover if the brief has none
         ├── writes content/blog/<date>-<slug>.md
         ├── reviews it against content/style/review-rubric.md
         ├── runs npm run check:posts
@@ -49,15 +50,21 @@ before opening the pull request, which is where it matters.
 Every post has its own cover image, in the paper-collage style described in
 [art-style.md](art-style.md).
 
-**The scheduled agent does not generate images.** Cloud routines can only use
-claude.ai connectors, and the image generator that matches this art style is a
-Claude Code MCP, which cannot be attached to a routine. An agent improvising a
-cover would produce something off-style, which is exactly the problem the art
-rebuild just fixed.
+**The agent generates its own cover when a brief has none.** The Magnific
+connector is attached to the routine, and only Magnific — every other connector
+on the account was deliberately removed, because an unattended weekly agent has
+no business holding ad-account or voice credentials.
 
-So covers are generated ahead of time and committed. Each brief in `queue.yml`
-carries a `cover:` line describing its art, and once generated the key goes in
-the brief as `coverKey:`. The agent uses that key and nothing else.
+It is told to upload an existing cover from this repository as a style
+reference first, so a new image matches rather than merely resembles. It judges
+candidates at the size a card renders them, about 408px, not at full
+resolution: a composition that looks balanced at 2560px often turns to mush
+small. If generation fails it writes the post anyway, leaves the brief as
+`needs-art`, and says so in the pull request rather than reusing another post's
+cover.
+
+Four briefs already carry a generated `coverKey`, so the first month runs
+without the agent needing to make anything.
 
 ### Topping up the bank
 
@@ -72,13 +79,10 @@ Run on a machine with the image MCP available:
    ```
 3. Add `coverKey: <key>` to the brief in `queue.yml`.
 
-### When a brief has no cover
+### When generation fails
 
-The agent **stops and says so**. It opens the pull request with the post
-written and the cover missing, titled so you can see it needs art. It does not
-reuse another post's cover silently, and it does not invent one.
-
-Keep the bank at least four briefs deep and this never fires.
+The pull request is titled `[needs review]` and says the cover is missing. The
+brief stays `needs-art` so the next run does not assume it was done.
 
 ---
 
@@ -88,7 +92,8 @@ This is the contract. The routine's prompt is a condensed version of it.
 
 1. **Take the brief.** First entry in `queue.yml` with `status: ready`. If none,
    stop and open nothing.
-2. **Refuse a brief with no `coverKey`.** See above.
+2. **Generate the cover** if the brief has no `coverKey`, and record the key
+   and its alt text on the brief.
 3. **Research.** Anything about platform mechanics — seller fees, commission,
    onboarding steps, image specs — is checked against the platform's own
    current documentation and linked. Platforms change these; last year's answer
@@ -112,8 +117,9 @@ This is the contract. The routine's prompt is a condensed version of it.
 - Set `verified: true`.
 - Write a category outside the charter's list.
 - Invent a client result, a figure, or an anecdote.
-- Reuse another post's cover.
-- Edit anything outside `content/blog/`, except `queue.yml`.
+- Reuse another post's cover, or ship one that is not in the house style.
+- Edit anything outside `content/blog/`, `public/images/demo/` and
+  `src/content/media-manifest.json`.
 
 ---
 
@@ -129,8 +135,9 @@ npm run review:post -- content/blog/x.md # the editorial review
 
 ## Known limits
 
-- **Cloud routines cannot reach your machine.** No local files, no local
-  environment, no Claude Code MCP servers.
+- **Cloud routines cannot reach your machine.** No local files and no local
+  environment. They can use claude.ai connectors — which is how the agent
+  reaches Magnific — but not MCP servers added locally with `claude mcp add`.
 - **The review does not run in CI.** A human-written post pushed straight to
   `main` gets the mechanical gate only. Run `review:post` before you push.
 - **The queue is finite.** Fifteen briefs is roughly four months at one a week.
