@@ -142,5 +142,29 @@
     "width": 1024,
     "height": 768,
     "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQAAwAA4BaJZQC7AECmfT48OFewoAA/u4SVus/eEPqRAoIVMv+r1HPEyo2jRJR0K4WvZqWuIachQ+4hWI6NOForPkE3R0SPWC/lCzoLTv/52VXJLb7WAzO5OQrDgAA"
+  },
+  "cv-listing-that-sells": {
+    "file": "/images/demo/cv-listing-that-sells-ef8a68ac.webp",
+    "width": 1344,
+    "height": 760,
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAkAA4BaJQBOgCKee965erwAAP7nrxKAxdEQdOw4ThxjfppzLPrVjC99joIwsib6gkEGxT4BWi5kQ3ygh753tZPXnKAAAAA="
+  },
+  "cv-pricing-ladder": {
+    "file": "/images/demo/cv-pricing-ladder-4d16d2b7.webp",
+    "width": 1344,
+    "height": 760,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAkAA4BaJYwCdAD0jGYfAADOMuLKm9uIKjV/ZObd58WATcq2L+tMSAy1V5ihkotevihFbWKIWUAA"
+  },
+  "cv-positioning-question": {
+    "file": "/images/demo/cv-positioning-question-30e6bcc5.webp",
+    "width": 1344,
+    "height": 760,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAkAA4BaJQBWACP/4PZ3AAD+thWsDYHCRZmTyaGTqrEYIkrBqmirmOoxrjxprNRClpm2jEXLd1V4J6IwlZX7wbnoAA=="
+  },
+  "cv-budget-split": {
+    "file": "/images/demo/cv-budget-split-ed5cdd47.webp",
+    "width": 1344,
+    "height": 760,
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAkAA4BaJQBOgCBsSBMIgAD+7e4xgZ7AFhldfq9qz6ONC7EjGkSdoEfKL6XhlSkMN9GTKivKsZ+sAAA="
   }
 }

@@ -1,43 +1,110 @@
 ---
-title: "Your customers don't want a chatbot. They want answers."
+title: The twenty questions quietly costing you sales
 slug: customers-want-answers-not-chatbots
-category: ai
-tags: [AI, Chatbots, Customer Experience]
+category: d2c-ops
+tags: [D2C, Conversion, Customer experience, Product pages]
 publishedAt: 2026-04-22
+updatedAt: 2026-12-02
 cover: faq-chat
+coverAlt: Someone reading answers on a phone, beside a drawn speech bubble and a large red question mark
 type: article
-excerpt: "Everyone's had a rage-inducing chatbot experience. It doesn't have to be that way. How we design AI assistants that resolve queries, sound like your brand, and know when to hand over to a human."
+excerpt: Most brands treat pre-purchase questions as support. They are a conversion problem, and the fix starts with reading your own inbox.
+verified: false
 ---
-You know the feeling. You have one simple question. The little chat bubble pops up, chirpy and useless: "Hi! I'm Sparky! 😊 How can I help?" Twelve messages later, Sparky has linked you to three irrelevant FAQ pages, asked you to rephrase twice, and you're now typing AGENT AGENT AGENT like you're casting a spell.
 
-That experience is so common that "chatbot" has become a dirty word. Which is a shame — because the technology has quietly gotten very, very good. The bad experiences aren't a technology problem anymore. They're a design problem.
+Every consumer brand gets the same questions. Will this fit me. How long does
+delivery take. Is it safe for a two year old. What happens if I do not like it.
+Does it contain palm oil.
 
-## What changed
+Most brands treat these as support. Someone answers them, politely, one at a
+time, in a DM or an email. The question gets resolved and the pattern gets
+thrown away.
 
-Old chatbots were decision trees wearing a trench coat: rigid scripts that shattered the moment you phrased something unexpectedly. Modern AI assistants actually read — your help docs, your policies, your product catalogue, your tone of voice — and generate answers grounded in that knowledge. Ask in Hindi, in slang, or in a rambling three-part question; a well-built assistant handles it.
+That is the mistake. A question asked before someone buys is not a support
+ticket. It is a reason they have not bought yet, and for every person who asks,
+a larger number wondered the same thing and closed the tab.
 
-## How we build them differently
+## Start by reading your own inbox
 
-### 1. Grounded in your actual knowledge
+Before buying any tool, do this. Open your Instagram DMs, your WhatsApp
+Business inbox and your support email. Read the last hundred customer messages
+and tally them.
 
-We connect the assistant to your real sources — help centre, policy docs, order systems, product data — so it answers from facts, not vibes. When it doesn't know, it says so and routes to a human. An assistant that admits uncertainty builds more trust than one that confidently makes things up.
+You are looking for the questions that come up again and again. Not the
+complaints, not the order tracking. The ones asked by people who have not
+bought yet.
 
-### 2. Written in your brand voice
+You will find there are about twenty, and that four or five of them account for
+most of the volume. That list is the most useful page of research your brand
+will produce this quarter, and it costs an afternoon.
 
-This is the step everyone skips, and it's our favourite one. Your assistant is often the highest-volume conversation your brand has — thousands of exchanges a month. We treat it like a brand touchpoint: tone, vocabulary, personality, even how it apologises. A D2C snack brand and an insurance company should not sound like the same robot.
+## Answer them where the question is asked
 
-### 3. Designed to hand over, not hold hostage
+The instinct is to put the answers in an FAQ page. Almost nobody reads an FAQ
+page. The question gets asked on the product page, in the moment of deciding,
+so that is where the answer belongs.
 
-The goal is resolution, not containment. We design clear escalation paths — to WhatsApp, email, or a live agent — with full conversation context passed along so customers never repeat themselves. The metric we optimise is "did the customer get what they needed?", not "did we avoid a support ticket?"
+Take the top five and work them into the product page itself:
 
-### 4. Measured like a growth channel
+- **The sizing or quantity question** goes next to the size selector, not in a
+  tab below the fold.
+- **The delivery question** goes near the price, because that is where someone
+  is weighing total cost.
+- **The ingredient or material question** goes into the description as plain
+  words, not as a specification table nobody parses.
+- **The returns question** goes beside the buy button. It is the last doubt
+  before the click.
+- **The "is this for me" question** is usually a positioning problem rather
+  than an information one. If people repeatedly cannot tell who the product is
+  for, that is a job for your [brand and packaging](/services/branding), not a
+  line of copy.
 
-Resolution rate, deflection quality, CSAT, conversion assists — we instrument all of it. One client discovered their assistant was quietly answering pre-purchase sizing questions at 2am and nudging conversions up. That insight reshaped their whole product page.
+This is unglamorous work. It is also the cheapest conversion improvement
+available to most brands, because you are not buying traffic. You are removing
+the reason the traffic you already have is leaving.
 
-## Beyond support: where assistants earn their keep
+## Then, and only then, think about automating
 
-Support is the obvious use case, but it's rarely the most valuable one. Lead qualification that asks smart questions before your sales team wakes up. Internal assistants that answer "where's the latest brand deck?" so your ops team stops playing librarian. Onboarding guides that walk new customers through setup step by step. Anywhere a knowledgeable human answers repetitive questions, an assistant can take the first shift.
+Once you know the twenty questions and you have answered the top five on the
+page, the remainder are worth automating. Now you are automating a known,
+bounded set, which is a completely different job from installing a chat widget
+and hoping.
 
-> The best chatbot compliment isn't "wow, great AI." It's the customer not noticing anything except how fast they got their answer.
+Three rules if you do:
 
-If your current chat widget is generating more rage than resolutions — or you don't have one and keep answering the same twenty questions by email — that's exactly the kind of project we love. Get in touch and we'll show you what a good one feels like.
+**Ground it in your own documents.** The assistant answers from your policy
+pages, your product data and your delivery terms. Not from general knowledge.
+An assistant that invents a returns policy creates a dispute you are obliged to
+honour.
+
+**Make it hand over cleanly.** The goal is a resolved customer, not an avoided
+ticket. When it does not know, it should say so and pass the conversation to a
+person with the context attached, so nobody repeats themselves.
+
+**Give it your brand's voice.** For a growing brand this is often the highest
+volume conversation you have. A snack brand and an insurance company should not
+sound like the same robot. If you have done the work on
+[how your brand speaks](/services/brand-consulting), this is where it earns its
+keep.
+
+## What to measure
+
+Not deflection. Deflection measures how many people you stopped talking to,
+which is a strange thing for a growing brand to optimise.
+
+Measure whether the question still gets asked. If the sizing question drops out
+of your DMs after you rewrote the product page, the page is working. If it does
+not, your answer was not where people were looking.
+
+## The order that matters
+
+Read the inbox. Find the twenty. Answer the top five on the page. Automate the
+rest if the volume justifies it.
+
+Brands usually run that sequence backwards, starting with the tool and
+discovering afterwards that they never knew which questions it needed to
+answer. The tool then does a competent job of a question nobody asked.
+
+If you want help going through your inbox and turning it into page changes,
+that is the kind of unglamorous work our
+[D2C growth team](/industries/d2c) does most weeks.

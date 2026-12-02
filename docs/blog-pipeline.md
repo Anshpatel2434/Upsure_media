@@ -1,0 +1,137 @@
+# The blog pipeline
+
+How a post gets written, checked and published, and what the scheduled agent is
+allowed to do on its own.
+
+```
+content/blog/queue.yml          the briefs, in publishing order
+        │
+        ▼
+scheduled cloud routine          weekly: takes the first `ready` brief
+        │
+        ├── writes content/blog/<date>-<slug>.md
+        ├── reviews it against content/style/review-rubric.md
+        ├── runs npm run check:posts
+        └── opens a pull request
+                │
+                ▼
+        you merge → Vercel deploys
+```
+
+---
+
+## The four documents
+
+| File | Holds |
+|---|---|
+| [editorial-charter.md](../content/style/editorial-charter.md) | Who reads this, what we write about, what we never write about |
+| [house-style.md](../content/style/house-style.md) | How the sentences work |
+| [review-rubric.md](../content/style/review-rubric.md) | How a draft is scored, and the bar it has to clear |
+| [queue.yml](../content/blog/queue.yml) | The briefs. The agent never invents a topic |
+
+## The two gates
+
+**`npm run check:posts`** — mechanical, no credential, runs in CI on every pull
+request. Word count, headings, excerpt length, internal links, filename/slug
+agreement, the category allow-list, the proportion rule, and the one that
+matters: no figure reaches the site unless a person has set `verified: true`.
+
+**`npm run review:post -- <file>`** — judgement. Needs no API key: it shells out
+to the local Claude Code CLI. **This does not run in CI**, because GitHub
+Actions has no Claude session and wiring one would mean holding an API key as a
+repository secret. The scheduled agent runs the equivalent review on itself
+before opening the pull request, which is where it matters.
+
+---
+
+## Covers
+
+Every post has its own cover image, in the paper-collage style described in
+[art-style.md](art-style.md).
+
+**The scheduled agent does not generate images.** Cloud routines can only use
+claude.ai connectors, and the image generator that matches this art style is a
+Claude Code MCP, which cannot be attached to a routine. An agent improvising a
+cover would produce something off-style, which is exactly the problem the art
+rebuild just fixed.
+
+So covers are generated ahead of time and committed. Each brief in `queue.yml`
+carries a `cover:` line describing its art, and once generated the key goes in
+the brief as `coverKey:`. The agent uses that key and nothing else.
+
+### Topping up the bank
+
+Run on a machine with the image MCP available:
+
+1. Generate the image from the brief's `cover:` line, following the prompt
+   recipe in [art-style.md](art-style.md). Judge it at the size it renders
+   (about 400px wide), not at full resolution.
+2. Import it:
+   ```
+   node scripts/art/import-photos.mjs <key> <path-to.png> --bucket insight
+   ```
+3. Add `coverKey: <key>` to the brief in `queue.yml`.
+
+### When a brief has no cover
+
+The agent **stops and says so**. It opens the pull request with the post
+written and the cover missing, titled so you can see it needs art. It does not
+reuse another post's cover silently, and it does not invent one.
+
+Keep the bank at least four briefs deep and this never fires.
+
+---
+
+## What the scheduled agent does, in order
+
+This is the contract. The routine's prompt is a condensed version of it.
+
+1. **Take the brief.** First entry in `queue.yml` with `status: ready`. If none,
+   stop and open nothing.
+2. **Refuse a brief with no `coverKey`.** See above.
+3. **Research.** Anything about platform mechanics — seller fees, commission,
+   onboarding steps, image specs — is checked against the platform's own
+   current documentation and linked. Platforms change these; last year's answer
+   is a liability.
+4. **Write** `content/blog/<publishedAt>-<slug>.md`, following the house style
+   and the brief's `angle`, `monday` and `links`.
+5. **Set `verified: false`.** Always. The agent may not certify its own figures.
+   The gate then refuses any figure at all, which is the intended outcome: an
+   unattended writer publishes no numbers. If the brief genuinely needs one, it
+   is written as a linked quote from the source, not as a bare claim.
+6. **Review** against `review-rubric.md`. Revise and re-review, up to three
+   rounds, until the verdict is `publish`.
+7. **Run `npm run check:posts -- <file>`** and fix anything it reports.
+8. **Mark the brief `status: done`** in the same commit.
+9. **Open a pull request** with the review summary in the description and the
+   verdict in the title. Never merge it.
+
+## What it must never do
+
+- Merge its own pull request, or push to `main`.
+- Set `verified: true`.
+- Write a category outside the charter's list.
+- Invent a client result, a figure, or an anecdote.
+- Reuse another post's cover.
+- Edit anything outside `content/blog/`, except `queue.yml`.
+
+---
+
+## Running it by hand
+
+The routine is a convenience, not the mechanism. Any of this works locally:
+
+```
+npm run check:posts                      # every post
+npm run check:posts -- content/blog/x.md # one
+npm run review:post -- content/blog/x.md # the editorial review
+```
+
+## Known limits
+
+- **Cloud routines cannot reach your machine.** No local files, no local
+  environment, no Claude Code MCP servers.
+- **The review does not run in CI.** A human-written post pushed straight to
+  `main` gets the mechanical gate only. Run `review:post` before you push.
+- **The queue is finite.** Fifteen briefs is roughly four months at one a week.
+  Top it up before it empties, or the agent correctly does nothing.

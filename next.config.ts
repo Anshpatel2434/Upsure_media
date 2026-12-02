@@ -47,6 +47,11 @@ const nextConfig: NextConfig = {
       // Per-category blog pages are gone: each held one post, which is a thin
       // page for Google and a dead end for a reader. Everything lives at /blog.
       ["/blog/category/:slug", "/blog"],
+      // Retired: a post about how the agency spends its day, which the
+      // editorial charter now rules out. There is no honest rewrite of it for
+      // a brand owner, so it points at the page that answers the same question
+      // properly. See content/style/editorial-charter.md.
+      ["/blog/inside-upsure-what-we-actually-do", "/services"],
     ].map(([source, destination]) => ({
       source: source!,
       destination: destination!,

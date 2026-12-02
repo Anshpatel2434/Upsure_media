@@ -1,0 +1,259 @@
+# Blog topic queue
+#
+# The scheduled writing agent takes the first brief with `status: ready`,
+# writes it, and sets it to `done` in the same pull request. It never invents a
+# topic — this file is the rail that keeps the blog on the editorial charter
+# (content/style/editorial-charter.md).
+#
+# status:
+#   ready      — has a coverKey, the agent may write it
+#   needs-art  — written brief, no cover generated yet. The agent SKIPS these.
+#                Generate the art (see docs/blog-pipeline.md), add coverKey and
+#                coverAlt, then change this to `ready`.
+#   done       — published
+#
+# If no brief is `ready` the agent stops and opens nothing. That is correct
+# behaviour, not a failure: it means the art bank needs topping up.
+#
+# Add, reorder or delete freely. Order here is publishing order.
+#
+# Every brief answers the charter's five questions:
+#   reader   — which reader, at what stage
+#   monday   — what they do differently after reading it (the Monday test)
+#   category — must be in the charter's allowed list
+#   service  — which Upsure service this supports
+#   evidence — what in it is checkable, and from where
+#
+# `links` are internal pages the post must link to; the mechanical gate
+# requires at least two. `cover` is the art brief — one subject, one marker
+# motif, per docs/art-style.md.
+#
+# Rules the agent must honour:
+#   - No figure that is not in `evidence`, and `verified: false` unless a
+#     person has checked every number against a source.
+#   - Platform mechanics change. Anything about seller fees, commission rates
+#     or onboarding steps must be checked against the platform's own current
+#     documentation at the time of writing, and linked.
+
+briefs:
+  - slug: quick-commerce-listing-that-sells
+    status: ready
+    title: What a Blinkit listing needs before it will sell
+    reader: D2C founder already approved on one quick-commerce platform, sales flat
+    monday: Audit their own listings against a six-point checklist and fix the thumbnail first
+    category: quick-commerce
+    service: /services/ecommerce-quick-commerce
+    evidence: Platform image specs and content rules from each seller portal, linked
+    links: [/services/ecommerce-quick-commerce, /industries/d2c]
+    coverKey: cv-listing-that-sells
+    coverAlt: A product pack photographed in black and white, beside a red marker circle framing an empty crop
+    cover: A product photo cutout with a red marker circle around its thumbnail crop
+    angle: >
+      Most brands blame the algorithm when the real problem is that the
+      thumbnail is unreadable at the size a phone renders it. Go through what
+      the listing actually has to do, in the order it has to do it.
+
+  - slug: d2c-pricing-across-marketplaces
+    status: ready
+    title: How to price the same product across five marketplaces
+    reader: D2C founder selling on their own site plus two or more marketplaces
+    monday: Set a price floor and a platform-by-platform ladder instead of matching ad hoc
+    category: marketplaces
+    service: /services/ecommerce-quick-commerce
+    evidence: Published commission and fee structures per marketplace, linked to source
+    links: [/services/ecommerce-quick-commerce, /industries/d2c]
+    coverKey: cv-pricing-ladder
+    coverAlt: A plain price tag beside three red marker lines climbing like steps
+    cover: A price tag cutout with three red marker lines at different heights
+    angle: >
+      Margin dies in the gap between what each platform takes and what the
+      founder thinks it takes. Build the ladder from the fee structure up.
+
+  - slug: brand-positioning-before-packaging
+    status: ready
+    title: Why your packaging redesign will not fix your positioning
+    reader: Consumer brand founder about to commission a rebrand
+    monday: Write their positioning in one sentence before briefing a designer
+    category: brand
+    service: /services/branding
+    evidence: None required; argued from the decision sequence, no figures
+    links: [/services/branding, /services/brand-consulting]
+    coverKey: cv-positioning-question
+    coverAlt: A plain product carton beside a large red marker question mark
+    cover: A packaging cutout with a red marker question mark over it
+    angle: >
+      A rebrand that starts at the artwork changes how the product looks and
+      nothing about why anyone picks it up. The order matters and it is cheap
+      to get right.
+
+  - slug: first-1-crore-ad-spend
+    status: ready
+    title: Where a D2C brand's first ₹1 lakh a month of ad spend should go
+    reader: D2C founder about to start paid media seriously
+    monday: Split their budget by stage rather than by platform
+    category: performance
+    service: /services/performance-marketing
+    evidence: No invented results. Argue from structure, not from client outcomes
+    links: [/services/performance-marketing, /industries/d2c]
+    coverKey: cv-budget-split
+    coverAlt: A folded stack of banknotes with a red marker arrow forking into three
+    cover: A rupee note cutout with a red marker arrow splitting into three
+    angle: >
+      The common mistake is spending the whole budget on the channel that is
+      easiest to buy. Show the split by what each stage is for.
+
+  - slug: choosing-creators-that-sell
+    status: needs-art
+    title: How to pick creators who sell, not creators who post
+    reader: D2C marketing lead running their first influencer campaign
+    monday: Score a creator shortlist on three things other than follower count
+    category: influencer
+    service: /services/influencer-marketing
+    evidence: Platform-published engagement definitions only; no invented campaign numbers
+    links: [/services/influencer-marketing, /services/social-media]
+    cover: A phone cutout with a red marker tick beside one of three faces
+    angle: >
+      Follower count is the one number that does not predict sales. Say what
+      does, and how to check it before paying anyone.
+
+  - slug: availability-is-a-growth-problem
+    status: needs-art
+    title: Going out of stock is a marketing problem, not a supply one
+    reader: D2C founder whose quick-commerce sales keep stalling
+    monday: Put availability on the same dashboard as spend
+    category: d2c-ops
+    service: /services/ecommerce-quick-commerce
+    evidence: Platform ranking documentation on availability, linked
+    links: [/services/ecommerce-quick-commerce, /industries/d2c]
+    cover: An empty shelf cutout with a red marker cross
+    angle: >
+      Spend keeps running while the product is unavailable, and the listing
+      loses rank it then has to buy back. Connect the two.
+
+  - slug: get-brand-named-in-ai-answers
+    status: needs-art
+    title: What makes an AI answer name your brand
+    reader: D2C or B2B marketing lead who has noticed AI answers sending traffic
+    monday: Fix the three things on their site that stop a model citing it
+    category: ai-search
+    service: /services/seo-aeo-geo
+    evidence: Published documentation from the AI products themselves, linked
+    links: [/services/seo-aeo-geo, /blog]
+    cover: A speech bubble cutout with a red marker underline beneath one word
+    angle: >
+      This is the practical follow-on from the existing GEO post. Less what GEO
+      is, more what to change this week.
+
+  - slug: b2b-website-that-gets-enquiries
+    status: needs-art
+    title: The five pages a B2B site needs before it will get enquiries
+    reader: B2B marketing lead whose site gets traffic and no leads
+    monday: Audit their own site against the five and write the missing one
+    category: b2b
+    service: /services/branding
+    evidence: No figures; argued from the buyer's sequence
+    links: [/industries/b2b, /services/branding]
+    cover: A laptop cutout with red marker ticks down one side
+    angle: >
+      A B2B buyer is doing a specific job on the site. Name the five things
+      they need and why most sites miss two of them.
+
+  - slug: social-that-is-not-a-catalogue
+    status: needs-art
+    title: Your brand's social feed is not a product catalogue
+    reader: D2C marketing lead posting product shots and seeing no engagement
+    monday: Rebuild next month's calendar around three post jobs, not three products
+    category: social
+    service: /services/social-media
+    evidence: No invented engagement figures
+    links: [/services/social-media, /services/influencer-marketing]
+    cover: A grid of photo cutouts with one circled in red marker
+    angle: >
+      Every post being a product is why nobody follows. Give the three jobs a
+      post can do and the ratio between them.
+
+  - slug: amazon-listing-content-that-converts
+    status: needs-art
+    title: The order to fix an Amazon listing that gets traffic and no sales
+    reader: D2C founder with marketplace traffic and a weak conversion rate
+    monday: Fix their listing in the order that moves conversion fastest
+    category: marketplaces
+    service: /services/ecommerce-quick-commerce
+    evidence: Amazon's own seller documentation on content requirements, linked
+    links: [/services/ecommerce-quick-commerce, /industries/d2c]
+    cover: A magnifying glass cutout over a product listing, red marker ticks
+    angle: >
+      Traffic without conversion is a content problem with a known running
+      order. Give the order.
+
+  - slug: naming-a-consumer-brand
+    status: needs-art
+    title: How to name a consumer brand without regretting it in two years
+    reader: Founder naming a new brand or a new line
+    monday: Run their shortlist through four checks before registering anything
+    category: brand
+    service: /services/branding
+    evidence: Trademark and domain checks are factual and checkable; link the registries
+    links: [/services/branding, /services/brand-consulting]
+    cover: A nameplate cutout with red marker crossing out two of three names
+    angle: >
+      Most naming advice is about creativity. The expensive mistakes are
+      administrative. Cover both, in order.
+
+  - slug: what-to-measure-d2c
+    status: needs-art
+    title: The four numbers a D2C founder should actually watch weekly
+    reader: D2C founder drowning in dashboards
+    monday: Cut their weekly review to four numbers
+    category: performance
+    service: /services/performance-marketing
+    evidence: Definitions only, no benchmark figures unless sourced
+    links: [/services/performance-marketing, /industries/d2c]
+    cover: A dashboard cutout with four red marker circles
+    angle: >
+      Name the four, say what each one is for, and say plainly which popular
+      metrics to ignore and why.
+
+  - slug: packaging-that-works-on-a-dark-store-shelf
+    status: needs-art
+    title: Designing packaging for a shelf nobody sees
+    reader: Consumer brand founder going onto quick commerce
+    monday: Check their pack reads at thumbnail size before the next print run
+    category: brand
+    service: /services/branding
+    evidence: Platform thumbnail dimensions, linked
+    links: [/services/branding, /services/ecommerce-quick-commerce]
+    cover: A product pack cutout shrinking, with a red marker circle on the small one
+    angle: >
+      On quick commerce the pack is first seen at about 150 pixels. Most
+      packaging is designed at A4. That gap is the post.
+
+  - slug: reviews-and-ratings-playbook
+    status: needs-art
+    title: How to get product reviews without buying them
+    reader: D2C founder with few reviews and falling marketplace rank
+    monday: Set up one post-purchase sequence this week
+    category: d2c-ops
+    service: /services/ecommerce-quick-commerce
+    evidence: Platform policies on review solicitation, linked. Say plainly what is against policy
+    links: [/services/ecommerce-quick-commerce, /industries/d2c]
+    cover: A star-rating cutout with red marker ticks climbing
+    angle: >
+      Reviews gate rank and conversion. Cover what is allowed, what is not, and
+      the sequence that works inside the rules.
+
+  # Note: the "hand over to AI / keep" topic is already covered by the
+  # rewritten post at /blog/ai-in-the-growth-engine-2026. Do not queue it again.
+  - slug: first-90-days-on-quick-commerce
+    status: needs-art
+    title: What the first ninety days on quick commerce actually look like
+    reader: D2C founder who has just been approved on their first platform
+    monday: Plan their launch in three phases instead of switching everything on at once
+    category: quick-commerce
+    service: /services/ecommerce-quick-commerce
+    evidence: Platform onboarding documentation, linked. No invented sales figures
+    links: [/services/ecommerce-quick-commerce, /industries/d2c]
+    cover: A calendar cutout with three red marker brackets across it
+    angle: >
+      Approval is the start, not the finish. Set expectations for what happens
+      in each phase and what to fix when it does not.

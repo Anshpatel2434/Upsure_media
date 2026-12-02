@@ -151,12 +151,14 @@ const caseStudies: CaseStudy[] = data.caseStudies.map(
 /* Posts --------------------------------------------------------------------------- */
 // Read from content/blog/*.md rather than from data.ts, so a post is a file.
 const posts: Post[] = readPosts().map(
-  ({ category, cover, tags, file: _file, verified: _verified, type: _type, ...rest }) =>
+  ({ category, cover, coverAlt, tags, file: _file, verified: _verified, type: _type, ...rest }) =>
     ({
       id: nextId(),
       ...rest,
       category: categoryBySlug[category]!,
-      cover: media[cover],
+      // A post's own coverAlt wins over the shared alt in the media map, so
+      // two posts can use one image and still describe it for their own page.
+      cover: coverAlt && media[cover] ? { ...media[cover], alt: coverAlt } : media[cover],
       tags: tags.map((tag) => ({ tag })),
       author,
     }) as Post,

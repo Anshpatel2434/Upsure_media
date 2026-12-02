@@ -865,24 +865,40 @@ export const team: typeof allTeam = SHOW_TEAM ? allTeam : [];
 /* ----------------------------------------------------------------------------
    Insights (the blog)
    ---------------------------------------------------------------------------- */
+/**
+ * Blog categories. This list and the `CATEGORIES` map in
+ * scripts/check-posts.mjs are two halves of one decision — the charter at
+ * content/style/editorial-charter.md says which band each belongs to. Adding
+ * one means editing all three, deliberately.
+ *
+ * `ai` and `agency` were retired: they were the bands the off-topic posts sat
+ * in, and the charter now rules both out.
+ */
 export const categories = [
   { slug: "quick-commerce", title: "Quick commerce" },
-  { slug: "ai-search", title: "AI search" },
-  { slug: "ai", title: "AI" },
+  { slug: "marketplaces", title: "Marketplaces" },
   { slug: "brand", title: "Brand" },
-  { slug: "agency", title: "Agency" },
+  { slug: "performance", title: "Performance" },
+  { slug: "influencer", title: "Influencer" },
+  { slug: "social", title: "Social" },
+  { slug: "d2c-ops", title: "D2C operations" },
+  { slug: "ai-search", title: "AI search" },
+  { slug: "ai-for-marketers", title: "AI for marketers" },
+  { slug: "b2b", title: "B2B" },
 ];
 
 /** Services linked from Insights posts, by topic (2–3 internal links per page). */
 export const CATEGORY_SERVICES: Record<string, string[]> = {
   "quick-commerce": ["ecommerce-quick-commerce", "performance-marketing", "branding"],
-  "ai-search": ["seo-aeo-geo", "pr", "ai-solutions"],
-  ai: ["ai-solutions", "seo-aeo-geo", "performance-marketing"],
+  marketplaces: ["ecommerce-quick-commerce", "performance-marketing", "branding"],
   brand: ["branding", "brand-consulting", "personal-branding"],
-  content: ["social-media", "influencer-marketing", "personal-branding"],
-  strategy: ["brand-consulting", "branding", "performance-marketing"],
-  growth: ["performance-marketing", "ecommerce-quick-commerce", "seo-aeo-geo"],
-  agency: ["brand-consulting", "social-media", "performance-marketing"],
+  performance: ["performance-marketing", "ecommerce-quick-commerce", "seo-aeo-geo"],
+  influencer: ["influencer-marketing", "social-media", "personal-branding"],
+  social: ["social-media", "influencer-marketing", "personal-branding"],
+  "d2c-ops": ["ecommerce-quick-commerce", "branding", "performance-marketing"],
+  "ai-search": ["seo-aeo-geo", "pr", "ai-solutions"],
+  "ai-for-marketers": ["ai-solutions", "social-media", "performance-marketing"],
+  b2b: ["branding", "pr", "seo-aeo-geo"],
 };
 
 /* First Insights posts from section 9.5. Each answers its question in the

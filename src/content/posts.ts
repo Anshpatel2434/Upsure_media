@@ -31,6 +31,13 @@ export const postFrontmatter = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional(),
   cover: z.string().min(1),
+  /**
+   * What the cover image shows, for a screen reader. Optional only because the
+   * older posts predate it and fall back to the alt text in data.ts's media
+   * map. New posts set it: it keeps a post's words and its picture in one
+   * file, so publishing one never means editing TypeScript.
+   */
+  coverAlt: z.string().min(1).max(200).optional(),
   /** `howto` adds HowTo schema on top of Article. */
   type: z.enum(["article", "howto"]).default("article"),
   excerpt: z.string().min(1).max(300),

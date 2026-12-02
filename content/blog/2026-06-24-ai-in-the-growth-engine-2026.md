@@ -1,37 +1,105 @@
 ---
-title: "AI in the growth engine: what's actually working in 2026"
+title: Where AI helps a small marketing team, and where it costs
 slug: ai-in-the-growth-engine-2026
-category: ai
-tags: [AI, Growth, Marketing, Performance]
+category: ai-for-marketers
+tags: [AI, Marketing team, Process, D2C]
 publishedAt: 2026-06-24
+updatedAt: 2026-12-02
 cover: post-1
+coverAlt: Someone thinking, beside drawn gears and a rising red arrow
 type: article
-excerpt: "Past the hype and the LinkedIn hot takes, a quiet truth: AI has made some marketing tasks 10x faster and left others completely untouched. A field report from inside the campaigns."
+excerpt: An honest split for a team of two or three: the marketing jobs worth handing to AI this week, and the ones that get worse when you do.
+verified: false
 ---
-Somewhere between "AI will replace all marketers" and "AI content is soulless garbage" lives the boring, useful truth. We run growth programmes for brands every day with AI woven through the stack, so consider this a field report: what's genuinely working, what's overrated, and what hasn't changed at all.
 
-## Working: the research grind, compressed
+If you run marketing for a consumer brand with a team of two or three, you
+have been told that AI will transform your work. In practice it has changed
+some of your week a great deal and the rest of it not at all, and the useful
+question is which is which.
 
-Audience research, competitor teardowns, review mining, keyword clustering, transcript analysis — work that used to eat the first two weeks of any engagement now takes days. Not because the thinking is automated, but because the reading is. We feed hundreds of customer reviews into an analysis pipeline and get themed, quoted, prioritised insight back in an afternoon. The strategist's job starts where it should: at the "so what?"
+Here is the split we would actually recommend, written as tasks rather than as
+tools.
 
-## Working: creative volume for testing
+## Hand over: the first draft of anything repetitive
 
-Performance marketing has always been a volume game — more angles, more hooks, more variants to test. AI has collapsed the cost of variants. We can take one strong creative concept and produce twenty disciplined variations for testing in the time it used to take to brief three. The winners still surprise us regularly, which is exactly the point: cheaper variants mean the data picks the winner, not the loudest opinion in the room.
+Product descriptions for a new variant. Listing copy for a marketplace that
+wants its own format. Alt text. Meta descriptions. Turning one long post into
+the five short ones your channels need.
 
-The crucial caveat: volume without a strong concept is just noise at scale. AI multiplies the quality of the input. Garbage in, twenty variants of garbage out.
+These share a shape. The thinking is already done, the output is formulaic, and
+you can tell instantly whether it is wrong. That last part is what makes it
+safe to hand over.
 
-## Working: lifecycle that actually feels personal
+The trick is to give it your existing good examples rather than a description
+of what you want. Paste three product descriptions you are happy with and ask
+for a fourth in the same pattern. Describing your tone in adjectives produces
+something that sounds like everyone.
 
-Email and retention flows used to be segmented by crude buckets — new, active, lapsed. With AI in the loop, messaging adapts to what customers actually browsed, asked, and bought. One client's win-back flow now references the specific product category a customer went quiet on, in the brand's voice, generated and QA'd in a human-reviewed pipeline. Reply rates roughly doubled. Not magic — just relevance at a scale humans couldn't manually write.
+## Hand over: reading things you would not otherwise read
 
-## Overrated: fully automated content publishing
+This is the genuinely underused one.
 
-The "set it and forget it" AI blog machine produces exactly what you'd expect: content nobody asked for, ranking for terms nobody values, slowly training Google to ignore your domain. Every piece we publish has a human who owns the idea and a human who approves the words. AI drafts, accelerates, and adapts — people decide. The brands winning with content in 2026 are the ones using AI to raise their floor, not to abandon their standards.
+You have hundreds of reviews, DMs and support emails. Nobody has time to read
+them all, so nobody does, and the pattern inside them goes unseen. Paste a
+batch in and ask what questions come up repeatedly, or what people say just
+before they decide not to buy.
 
-## Unchanged: strategy, taste, and nerve
+It is not magic. It is a reader with no better use of its afternoon. Our post
+on [the twenty questions costing you sales](/blog) is built on exactly this
+exercise, and it is the cheapest research a brand can run.
 
-No model chooses your positioning. No model tells you which audience to walk away from, or gives you the nerve to look different from your category when every best practice says blend in. The decisions that make or break growth are exactly as human as they were five years ago — there are just fewer excuses now for spending your human hours on anything else.
+## Hand over: the structured, boring middle of a job
 
-> AI didn't change what good marketing is. It changed how much of your week you get to spend doing it.
+Reformatting a creative brief into the template each platform wants. Turning
+a spreadsheet of SKUs into a launch checklist. Pulling the numbers from three
+dashboards into one summary.
 
-If your growth engine still runs entirely on manual effort — or you've bolted on AI tools nobody actually uses — we build these systems end to end: strategy, creative, performance, and the intelligent plumbing underneath. Let's talk.
+Frequent, rule-based, and a mistake is immediately visible. Same test as above.
+
+## Keep: deciding what to say
+
+A brand's position, the thing it claims, the reason someone should pick it up
+rather than the one beside it — this is the work. It is also the work that
+looks most like writing, which is why it gets handed over first and should not
+be.
+
+The output of a model is the average of what has been said before. Averages are
+exactly wrong for positioning, where the entire job is to not sound like the
+category. If you want a sense of how we approach this instead, that is what
+[brand consulting](/services/brand-consulting) is for.
+
+## Keep: anything a customer will read as your voice in public
+
+A reply to an angry review. A post about a delay. An apology.
+
+The cost of getting these subtly wrong is not a bad sentence, it is a customer
+who now believes nobody is home. The time saved is minutes. The risk is not
+proportionate.
+
+## Keep: choosing
+
+Which creator fits the brand. Which city to launch in next. What to price at.
+Which campaign to stop.
+
+You can usefully ask for the considerations. Do not outsource the decision.
+The model has no stake in the outcome and no knowledge of the six things you
+know about your own business that are not written down anywhere.
+
+## The test, if you want one line
+
+**Hand over the jobs where you would notice a bad answer immediately. Keep the
+jobs where a bad answer would look fine.**
+
+That is almost the whole rule. Writing a product description badly is obvious
+on sight. Positioning a brand badly looks completely reasonable for about a
+year, and then you cannot work out why nothing is landing.
+
+## Where to start this week
+
+Pick one job from the first list. The reviews-and-DMs read is the one we would
+pick, because it costs an hour and it usually changes a page.
+
+Do not start by choosing a tool. Start by choosing a task, and the tool
+question mostly answers itself. If you want a view on what this looks like
+built properly into a brand's workflow, that is what our
+[AI work](/services/ai-solutions) covers.

@@ -2,8 +2,13 @@
  * Imports supplied artwork (PNG/JPG) into public/images/demo as sized WebP and
  * records it in src/content/media-manifest.json.
  *
- *   node scripts/art/import-photos.mjs            import everything in MAP
- *   node scripts/art/import-photos.mjs hero-1     only these keys
+ *   node scripts/art/import-photos.mjs                     import everything in MAP
+ *   node scripts/art/import-photos.mjs hero-1              only these keys
+ *   node scripts/art/import-photos.mjs post-x ./cover.png  a key not in MAP
+ *
+ * The third form is what the scheduled blog agent uses: it generates a cover,
+ * saves it anywhere, and imports it under a new key without editing this file.
+ * Pass `--bucket insight` to pick a size; blog covers default to `insight`.
  *
  * This is the only artwork pipeline. An earlier one rendered illustrated
  * isometric scenes from SVG; it was deleted once every image on the site was a
@@ -114,7 +119,10 @@ const MAP = {
 };
 
 async function importOne(key, [file, bucket]) {
-  const source = await readFile(path.join(SRC, file));
+  // A MAP entry is relative to New Images/; an explicit path from the command
+  // line is used as given, so a generated cover can live anywhere.
+  const from = path.isAbsolute(file) || file.startsWith(".") ? file : path.join(SRC, file);
+  const source = await readFile(from);
   const resized = sharp(source).resize({ width: WIDTH[bucket], withoutEnlargement: true });
   const webp = await resized.clone().webp({ quality: 82, effort: 6 }).toBuffer();
   const { width, height } = await sharp(webp).metadata();
@@ -137,8 +145,28 @@ async function importOne(key, [file, bucket]) {
   };
 }
 
-const only = process.argv.slice(2);
-const keys = only.length ? only : Object.keys(MAP);
+const argv = process.argv.slice(2);
+const bucketFlag = argv.indexOf("--bucket");
+const bucket = bucketFlag === -1 ? "insight" : argv[bucketFlag + 1];
+const positional = argv.filter(
+  (a, i) =>
+    !a.startsWith("--") && (bucketFlag === -1 || (i !== bucketFlag && i !== bucketFlag + 1)),
+);
+
+/**
+ * `<key> <path>` imports a one-off file under a new key. Anything else is a
+ * list of keys already in MAP, or nothing, which means all of them.
+ */
+const adhoc = positional.length === 2 && /[/\\.]/.test(positional[1]) ? positional[1] : undefined;
+const keys = adhoc ? [positional[0]] : positional.length ? positional : Object.keys(MAP);
+if (adhoc) {
+  if (!WIDTH[bucket]) {
+    console.error(`Unknown bucket "${bucket}". Known: ${Object.keys(WIDTH).join(", ")}`);
+    process.exit(1);
+  }
+  MAP[positional[0]] = [adhoc, bucket];
+}
+
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 
 let before = 0;
